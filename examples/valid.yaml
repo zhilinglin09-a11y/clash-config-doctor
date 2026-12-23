@@ -1,0 +1,21 @@
+mixed-port: 7890
+allow-lan: false
+mode: rule
+proxies:
+  - name: Tokyo-01
+    type: socks5
+    server: 203.0.113.10
+    port: 1080
+  - name: Seoul-01
+    type: socks5
+    server: 203.0.113.11
+    port: 1080
+proxy-groups:
+  - name: Proxy
+    type: select
+    proxies:
+      - Tokyo-01
+      - Seoul-01
+      - DIRECT
+rules:
+  - MATCH,Proxy
